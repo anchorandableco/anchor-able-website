@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 Adult SSI Calculator — Anchor &amp; Able Guide Co. (DRAFT)</title>
+<meta name="description" content="Estimate a 2027 adult SSI monthly payment — federal rate, income exclusions, living arrangement, and state supplement — in plain language.">
+<style>
+  :root{
+    --navy:#0F2340;
+    --navy-2:#16305a;
+    --gold:#D4AF37;
+    --gold-dark:#a98a1f;
+    --cream:#F7F5EF;
+    --cream-border:#E9E2D0;
+    --ink:#2F2F2F;
+    --muted:#6B6B6B;
+    --blue-soft:#E7F0F7;
+    --green-soft:#E9F4E4;
+    --red-soft:#FBEAEA;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    color:var(--ink);
+    background:#fff;
+  }
+  .gold-strip{height:6px;background:var(--gold);}
+  header.site{
+    background:var(--navy);
+    color:#fff;
+    padding:22px 18px 26px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px;}
+  header.site .wrap{padding:0;}
+  .eyebrow{
+    font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);
+    margin:0 0 8px;
+  }
+  header.site h1{font-size:32px;line-height:1.15;margin:0 0 8px;font-weight:800;}
+  header.site p.sub{font-size:17px;color:#dbe4f0;margin:0;max-width:34em;}
+  .brandline{font-size:13px;color:#9fb2cc;margin:14px 0 0;letter-spacing:.04em;}
+  main{padding:22px 0 8px;}
+  .card{
+    background:var(--cream);
+    border:1px solid var(--cream-border);
+    border-radius:var(--radius);
+    padding:20px 18px;
+    margin:0 0 20px;
+  }
+  .card h2{font-size:21px;color:var(--navy);margin:0 0 4px;}
+  .card p.hint{font-size:15px;color:var(--muted);margin:0 0 16px;}
+  fieldset{border:0;margin:0 0 20px;padding:0;}
+  legend,label.flabel{
+    display:block;font-size:15px;font-weight:700;color:var(--navy);
+    letter-spacing:.02em;margin:0 0 8px;padding:0;
+  }
+  .toggle{display:flex;gap:8px;flex-wrap:wrap;}
+  .toggle button{
+    flex:1 1 140px;
+    font-size:17px;font-weight:700;
+    padding:13px 10px;
+    border-radius:999px;
+    border:2px solid var(--navy);
+    background:#fff;color:var(--navy);
+    cursor:pointer;
+  }
+  .toggle button[aria-pressed="true"]{background:var(--navy);color:#fff;}
+  .toggle button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  select,input[type="number"]{
+    width:100%;
+    font-size:18px;
+    padding:13px 12px;
+    border:2px solid #c9d4e2;
+    border-radius:10px;
+    background:#fff;color:var(--ink);
+  }
+  select:focus,input[type="number"]:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--navy);}
+  .money{position:relative;}
+  .money span.dollar{
+    position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    font-size:18px;color:var(--muted);pointer-events:none;
+  }
+  .money input{padding-left:28px;}
+  .radio-card{
+    display:flex;gap:12px;align-items:flex-start;
+    background:#fff;border:2px solid #c9d4e2;border-radius:12px;
+    padding:14px 14px;margin:0 0 10px;cursor:pointer;
+  }
+  .radio-card input{width:22px;height:22px;margin-top:2px;accent-color:var(--navy);flex:0 0 auto;}
+  .radio-card .rc-title{font-weight:700;color:var(--navy);font-size:17px;display:block;}
+  .radio-card .rc-desc{font-size:15px;color:var(--muted);display:block;}
+  .radio-card:has(input:checked){border-color:var(--navy);background:var(--blue-soft);}
+  .result-panel{
+    background:var(--navy);color:#fff;border-radius:var(--radius);
+    padding:22px 18px;margin:0 0 20px;text-align:center;
+  }
+  .result-panel .r-label{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 6px;}
+  .result-panel .r-amount{font-size:46px;font-weight:800;line-height:1.1;margin:0;}
+  .result-panel .r-sub{font-size:16px;color:#dbe4f0;margin:8px 0 0;}
+  .result-panel .r-msg{font-size:19px;line-height:1.5;margin:0;}
+  table.breakdown{width:100%;border-collapse:collapse;font-size:16px;}
+  table.breakdown td{padding:9px 4px;border-bottom:1px solid var(--cream-border);vertical-align:top;}
+  table.breakdown td.amt{text-align:right;font-weight:700;color:var(--navy);white-space:nowrap;}
+  table.breakdown tr.total td{border-bottom:0;border-top:2px solid var(--navy);font-size:18px;}
+  table.breakdown td .why{display:block;font-size:14px;color:var(--muted);font-weight:400;}
+  .note-box{
+    background:var(--blue-soft);border:1px solid #c4d8ea;border-radius:12px;
+    padding:14px 16px;font-size:16px;margin:0 0 20px;
+  }
+  .note-box p{margin:0 0 8px;}
+  .note-box p:last-child{margin:0;}
+  .breakeven{
+    background:var(--green-soft);border:1px solid #cfe3c4;border-radius:12px;
+    padding:14px 16px;font-size:16px;margin:0 0 20px;
+  }
+  .breakeven strong{color:var(--navy);}
+  .whats-inside h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;}
+  .whats-inside .wi-sub{font-size:14px;color:var(--muted);margin:0 0 12px;}
+  .whats-inside ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:wi;}
+  .whats-inside li{
+    counter-increment:wi;display:flex;gap:10px;margin:0 0 10px;font-size:16px;
+  }
+  .whats-inside li::before{
+    content:counter(wi) ".";color:var(--gold-dark);font-weight:800;flex:0 0 auto;
+  }
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px;}
+  .chip{
+    background:#fff;border:1px solid var(--cream-border);border-radius:10px;
+    padding:8px 12px;font-size:13px;
+  }
+  .chip strong{display:block;color:var(--navy);font-size:13px;}
+  .chip.dark{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .signup-draft{
+    border:2px solid var(--gold-dark);border-radius:12px;padding:16px;background:#fff;
+  }
+  .signup-draft p{margin:0 0 12px;font-size:16px;}
+  .signup-draft .signup-row{display:flex;flex-direction:column;gap:10px;}
+  .signup-draft input[type="email"]{
+    width:100%;font-size:16px;padding:13px;border-radius:10px;
+    border:2px solid var(--cream-border);box-sizing:border-box;
+  }
+  .signup-draft button{
+    width:100%;font-size:17px;font-weight:700;padding:14px;border-radius:10px;
+    border:0;background:var(--navy);color:#fff;cursor:pointer;
+  }
+  .signup-draft .signup-note{margin:10px 0 0;font-size:13px;color:var(--muted);}
+  .direct-dl{margin-top:16px;border-top:1px solid var(--cream-border);padding-top:16px;}
+  .direct-dl h3{font-size:18px;color:var(--navy);margin:0 0 6px;}
+  .direct-dl p{margin:0 0 12px;font-size:15px;}
+  .direct-dl a.dl-btn{
+    display:block;text-align:center;font-size:17px;font-weight:800;padding:14px;
+    border-radius:10px;background:var(--gold);color:var(--navy);text-decoration:none;
+  }
+  .how h2{font-size:21px;color:var(--navy);margin:0 0 10px;}
+  .how p{margin:0 0 12px;}
+  .how ul{margin:0 0 12px;padding-left:22px;}
+  .how li{margin:0 0 6px;}
+  footer.site{
+    border-top:1px solid var(--cream-border);
+    padding:18px 0 34px;font-size:14px;color:var(--muted);
+  }
+  footer.site p{margin:0 0 8px;}
+  @media (max-width:480px){
+    header.site h1{font-size:27px;}
+    .result-panel .r-amount{font-size:38px;}
+    body{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+<div class="gold-strip"></div>
+<header class="site">
+  <div class="wrap">
+    <p class="eyebrow">SSI for Adults • 2027 Edition</p>
+    <h1>2027 Adult SSI Calculator</h1>
+    <p class="sub">See how Social Security figures a monthly SSI check for an adult — the federal rate, what income counts, living arrangement, and your state supplement — in plain language.</p>
+    <p class="brandline">Anchor &amp; Able Guide Co. • Parent-to-Parent</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="card" aria-labelledby="calc-h">
+      <h2 id="calc-h">Your numbers</h2>
+      <p class="hint">Use gross amounts — before taxes — for one month. The estimate updates as you type.</p>
+
+      <fieldset>
+        <legend>Who is applying?</legend>
+        <div class="toggle" role="group" aria-label="Individual or couple">
+          <button type="button" id="btn-individual" aria-pressed="true">One person</button>
+          <button type="button" id="btn-couple" aria-pressed="false">Couple (both eligible)</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <label class="flabel" for="state">State</label>
+        <select id="state" aria-label="State"></select>
+      </fieldset>
+
+      <fieldset>
+        <label class="flabel" for="unearned">Other income per month (SSDI, pension, support received)</label>
+        <div class="money"><span class="dollar">$</span><input type="number" id="unearned" inputmode="decimal" min="0" step="1" value="0" aria-label="Unearned income per month in dollars"></div>
+        <p class="hint" style="margin-top:8px;">Getting a check on a parent's record (Disabled Adult Child, or DAC)? Enter that check here — Social Security counts it as other income when figuring SSI. The DAC check itself is set by the parent's record, so this calculator estimates only the SSI part.</p>
+      </fieldset>
+
+      <fieldset>
+        <label class="flabel" for="earned">Wages per month (pay from work, before taxes)</label>
+        <div class="money"><span class="dollar">$</span><input type="number" id="earned" inputmode="decimal" min="0" step="1" value="0" aria-label="Earned income per month in dollars"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Where do you live?</legend>
+        <label class="radio-card">
+          <input type="radio" name="living" value="own" checked>
+          <span><span class="rc-title">My own place</span>
+          <span class="rc-desc">I have my own home or apartment and buy my own food.</span></span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="living" value="share">
+          <span><span class="rc-title">Someone else's home — I pay my share</span>
+          <span class="rc-desc">I live with family or others and pay my fair share of rent and food.</span></span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="living" value="noshare">
+          <span><span class="rc-title">Someone else's home — I don't pay my share</span>
+          <span class="rc-desc">Someone else covers my housing. Social Security cuts the federal rate by one-third.</span></span>
+        </label>
+        <p class="hint" style="margin-top:10px;"><strong>Living with a parent?</strong> A simple written room and board agreement — your adult child pays a set amount each month for their room and food — shows Social Security they pay their own way, so there's no one-third cut. Without an agreement, free shelter can count as income and reduce the check. Keep the agreement in writing and keep records of the payments.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend id="res-legend">Countable resources over $2,000?</legend>
+        <p class="hint" style="margin-bottom:10px;">Bank accounts, cash, stocks — not counting your home or one car. Limit is $2,000 for one person, $3,000 for a couple.</p>
+        <div class="toggle" role="group" aria-labelledby="res-legend">
+          <button type="button" id="btn-res-under" aria-pressed="true">Under the limit</button>
+          <button type="button" id="btn-res-over" aria-pressed="false">Over the limit</button>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="result-panel" aria-live="polite" aria-label="Estimated monthly SSI payment">
+      <p class="r-label">Estimated monthly SSI</p>
+      <p class="r-amount" id="r-amount">$1,029.00</p>
+      <p class="r-sub" id="r-sub">per month • $12,348.00 per year</p>
+      <p class="r-msg" id="r-msg" hidden></p>
+    </section>
+
+    <section class="card" id="breakdown-card" aria-labelledby="bd-h">
+      <h2 id="bd-h">Step by step</h2>
+      <p class="hint">The same order Social Security uses.</p>
+      <table class="breakdown" id="breakdown"></table>
+    </section>
+
+    <div class="breakeven" id="breakeven-box">
+      <strong>Break-even wages:</strong> <span id="breakeven-text"></span>
+    </div>
+
+    <div class="note-box" id="state-note" aria-label="State supplement note"></div>
+
+    <section class="card whats-inside" aria-labelledby="wi-h">
+      <h2 id="wi-h">What's Inside (Large-Print)</h2>
+      <p class="wi-sub">3 pages • big, easy-to-read print • room to write</p>
+      <ol>
+        <li>The 2027 numbers on one page — $1,029 / $1,544 / $2,000 / $20 + $65</li>
+        <li>A worked example with real math, step by step</li>
+        <li>A fill-in worksheet that follows the same steps as the calculator</li>
+        <li>When SSI applies, plus the mistakes that cost people money</li>
+      </ol>
+      <div class="chips">
+        <span class="chip"><strong>Sample line</strong>First $20 of other income doesn't count.</span>
+        <span class="chip dark">AAA contrast • dyslexia-friendly spacing</span>
+      </div>
+      <div class="signup-draft">
+        <p>Get the free large-print Adult SSI Checklist by email.</p>
+        <div class="signup-row">
+          <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address">
+          <button type="button" id="signup-btn">Email me the checklist</button>
+        </div>
+        <p class="signup-note">Heads up: our email sometimes lands in your Spam folder — check there if you don't see it within a few minutes. We send from Anchorandableco@gmail.com.</p>
+      </div>
+      <div class="direct-dl">
+        <h3>Prefer direct download?</h3>
+        <p>Get the large-print PDF instantly — no email needed. Same 3-page checklist we email.</p>
+        <a class="dl-btn" href="Adult_SSI_Checklist_LARGE_PRINT.pdf" download="Adult_SSI_Checklist_LARGE_PRINT.pdf" target="_blank" rel="noopener">Download Large-Print PDF (3 pages) ↓</a>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-h">
+      <h2 id="how-h">How adult SSI is figured</h2>
+      <p>Social Security starts with the federal rate — <strong>$1,029 a month for one person in 2027</strong> ($1,544 for an eligible couple) — then subtracts your <em>countable</em> income. Not all income counts:</p>
+      <ul>
+        <li>The first <strong>$20</strong> of other income (like SSDI or a pension) doesn't count.</li>
+        <li>From wages, Social Security ignores <strong>$65 plus half</strong> of what's left — so work always leaves you ahead.</li>
+        <li>Living in someone else's home without paying your share cuts the federal rate by <strong>one-third</strong>.</li>
+        <li>Most states add a <strong>state supplement</strong> on top. California's is the largest — $239.94 a month for one person living independently (2026 amount).</li>
+        <li>Countable resources must stay under <strong>$2,000</strong> ($3,000 for a couple) or SSI usually stops.</li>
+      </ul>
+      <p>SSI is usually based on income from two months earlier, so a change in pay shows up in the check two months later. This calculator estimates one month at a time.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Estimates only — not legal advice.</strong> Social Security decides your actual payment; verify with SSA.</p>
+    <p>Federal figures are the 2027 rates. State supplement amounts are Social Security's 2026 published rates — states set these separately and they can change.</p>
+    <p>Anchor &amp; Able Guide Co. • Parent-to-Parent</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ============ DATA ============
+   State supplements: SSA POMS SI 02302.200 (Jan 2026), "TWICE ANNUAL SUP"
+   column = 2 x annual State (individual living independently) supplementation
+   rate for disabled individuals. Monthly supplement = value / 24.
+   admin: "ssa" = Social Security administers the supplement (paid in same check)
+          "state" = state administers its own supplement (separate application)
+          "none" = no state supplement
+   California uses SSA pub. EN-05-11125 (2026) amounts instead of POMS-derived. */
+var STATES = {
+  AL:{name:"Alabama",admin:"state",sup:0},
+  AK:{name:"Alaska",admin:"state",sup:8688},
+  AZ:{name:"Arizona",admin:"none",sup:0},
+  AR:{name:"Arkansas",admin:"none",sup:0},
+  CA:{name:"California",admin:"ssa",sup:5759,ca:true},
+  CO:{name:"Colorado",admin:"state",sup:912},
+  CT:{name:"Connecticut",admin:"state",sup:3960},
+  DE:{name:"Delaware",admin:"ssa",sup:0},
+  DC:{name:"District of Columbia",admin:"ssa",sup:0},
+  FL:{name:"Florida",admin:"state",sup:0},
+  GA:{name:"Georgia",admin:"state",sup:0},
+  HI:{name:"Hawaii",admin:"ssa",sup:0},
+  ID:{name:"Idaho",admin:"state",sup:1272},
+  IL:{name:"Illinois",admin:"state",sup:0},
+  IN:{name:"Indiana",admin:"state",sup:0},
+  IA:{name:"Iowa",admin:"ssa",sup:0},
+  KS:{name:"Kansas",admin:"state",sup:0},
+  KY:{name:"Kentucky",admin:"state",sup:0},
+  LA:{name:"Louisiana",admin:"state",sup:0},
+  ME:{name:"Maine",admin:"state",sup:240},
+  MD:{name:"Maryland",admin:"state",sup:0},
+  MA:{name:"Massachusetts",admin:"state",sup:2745},
+  MI:{name:"Michigan",admin:"ssa",sup:336},
+  MN:{name:"Minnesota",admin:"state",sup:1944},
+  MS:{name:"Mississippi",admin:"none",sup:0},
+  MO:{name:"Missouri",admin:"state",sup:0},
+  MT:{name:"Montana",admin:"ssa",sup:0},
+  NE:{name:"Nebraska",admin:"state",sup:1224},
+  NV:{name:"Nevada",admin:"ssa",sup:0},
+  NH:{name:"New Hampshire",admin:"state",sup:648},
+  NJ:{name:"New Jersey",admin:"ssa",sup:750},
+  NM:{name:"New Mexico",admin:"state",sup:0},
+  NY:{name:"New York",admin:"state",sup:2088},
+  NC:{name:"North Carolina",admin:"state",sup:0},
+  ND:{name:"North Dakota",admin:"none",sup:0},
+  OH:{name:"Ohio",admin:"state",sup:0},
+  OK:{name:"Oklahoma",admin:"state",sup:960},
+  OR:{name:"Oregon",admin:"state",sup:0},
+  PA:{name:"Pennsylvania",admin:"ssa",sup:530},
+  RI:{name:"Rhode Island",admin:"ssa",sup:958},
+  SC:{name:"South Carolina",admin:"state",sup:0},
+  SD:{name:"South Dakota",admin:"state",sup:0},
+  TN:{name:"Tennessee",admin:"none",sup:0},
+  TX:{name:"Texas",admin:"state",sup:0},
+  UT:{name:"Utah",admin:"state",sup:0},
+  VT:{name:"Vermont",admin:"ssa",sup:1336},
+  VA:{name:"Virginia",admin:"state",sup:0},
+  WA:{name:"Washington",admin:"state",sup:852},
+  WV:{name:"West Virginia",admin:"none",sup:0},
+  WI:{name:"Wisconsin",admin:"state",sup:2011},
+  WY:{name:"Wyoming",admin:"state",sup:480}
+};
+
+/* California SSP amounts, SSA pub. EN-05-11125 (Jan 2026) */
+var CA_SSP = {
+  individualIndependent: 239.94,
+  coupleIndependent: 607.83,
+  individualHousehold: 245.20,
+  coupleHousehold: 615.70 /* 2026 CA table total $1,609.70 minus 2026 federal reduced rate $994.00 */
+};
+
+var FBR_INDIVIDUAL = 1029;   /* 2027 */
+var FBR_COUPLE = 1544;       /* 2027 */
+
+function floorDime(x){ return Math.floor((x + 1e-9) * 10) / 10; }
+function roundCents(x){ return Math.round((x + 1e-9) * 100) / 100; }
+function fmt(n){
+  var s = (Math.round(n * 100) / 100).toFixed(2);
+  var parts = s.split(".");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return "$" + parts.join(".");
+}
+
+/* Pure calculation. opts:
+   { couple:bool, state:"CA", unearned:number, earned:number,
+     living:"own"|"share"|"noshare", overResources:bool } */
+function computeSSI(o){
+  var st = STATES[o.state] || STATES.CA;
+  var fbr = o.couple ? FBR_COUPLE : FBR_INDIVIDUAL;
+  var unearned = Math.max(0, +o.unearned || 0);
+  var earned = Math.max(0, +o.earned || 0);
+
+  var countableUnearned = Math.max(0, unearned - 20);
+  var leftover20 = Math.max(0, 20 - unearned);
+  var countableEarned = Math.max(0, earned - leftover20 - 65) / 2;
+  var countableTotal = countableUnearned + countableEarned;
+
+  var reduced = (o.living === "noshare");
+  var adjustedFBR = reduced ? floorDime(fbr * 2 / 3) : fbr;
+
+  /* State supplement */
+  var supplement = 0;
+  var supplementIncluded = true;   /* false when we cannot show a figure */
+  var supplementKind = st.admin;   /* "ssa" | "state" | "none" */
+  if (st.ca){
+    if (o.living === "noshare") supplement = o.couple ? CA_SSP.coupleHousehold : CA_SSP.individualHousehold;
+    else supplement = o.couple ? CA_SSP.coupleIndependent : CA_SSP.individualIndependent;
+  } else if (o.couple){
+    supplement = 0; supplementIncluded = false; /* couple amounts vary by state */
+  } else if (o.living === "noshare"){
+    supplement = 0; supplementIncluded = false; /* federal-only outside CA for this arrangement */
+  } else {
+    supplement = roundCents(st.sup / 24);
+  }
+
+  var standard = adjustedFBR + supplement;
+
+  /* Federal payment is rounded down to the dime; the state supplement
+     portion (in cents) is added on top. Countable income reduces the
+     combined standard. */
+  var federalPayment = floorDime(Math.max(0, adjustedFBR - countableTotal));
+  var supplementPortion = Math.max(0, supplement - Math.max(0, countableTotal - adjustedFBR));
+  supplementPortion = roundCents(supplementPortion);
+  var payment = roundCents(federalPayment + supplementPortion);
+  if (countableTotal >= standard) payment = 0;
+
+  /* Break-even wages: earned income where payment reaches $0,
+     given the unearned income entered. */
+  var ceNeeded = standard - countableUnearned;
+  var breakEven = ceNeeded <= 0 ? 0 : 2 * ceNeeded + leftover20 + 65;
+
+  return {
+    fbr: fbr,
+    adjustedFBR: adjustedFBR,
+    reduced: reduced,
+    unearned: unearned,
+    earned: earned,
+    countableUnearned: countableUnearned,
+    leftover20: leftover20,
+    countableEarned: countableEarned,
+    countableTotal: countableTotal,
+    supplement: supplement,
+    supplementIncluded: supplementIncluded,
+    supplementKind: supplementKind,
+    stateName: st.name,
+    isCA: !!st.ca,
+    standard: standard,
+    federalPayment: federalPayment,
+    supplementPortion: supplementPortion,
+    payment: o.overResources ? null : payment,
+    annual: o.overResources ? null : roundCents(payment * 12),
+    breakEven: o.overResources ? null : breakEven,
+    overResources: !!o.overResources
+  };
+}
+
+/* ============ UI ============ */
+if (typeof document !== "undefined"){
+  var stateSel = document.getElementById("state");
+  Object.keys(STATES).sort(function(a,b){ return STATES[a].name < STATES[b].name ? -1 : 1; })
+    .forEach(function(code){
+      var opt = document.createElement("option");
+      opt.value = code; opt.textContent = STATES[code].name;
+      stateSel.appendChild(opt);
+    });
+  stateSel.value = "CA";
+
+  var couple = false, overResources = false;
+  var btnInd = document.getElementById("btn-individual");
+  var btnCpl = document.getElementById("btn-couple");
+  var btnUnder = document.getElementById("btn-res-under");
+  var btnOver = document.getElementById("btn-res-over");
+  var resLegend = document.getElementById("res-legend");
+
+  function setCouple(v){
+    couple = v;
+    btnInd.setAttribute("aria-pressed", String(!v));
+    btnCpl.setAttribute("aria-pressed", String(v));
+    resLegend.textContent = v ? "Countable resources over $3,000?" : "Countable resources over $2,000?";
+    update();
+  }
+  function setOver(v){
+    overResources = v;
+    btnUnder.setAttribute("aria-pressed", String(!v));
+    btnOver.setAttribute("aria-pressed", String(v));
+    update();
+  }
+  btnInd.addEventListener("click", function(){ setCouple(false); });
+  btnCpl.addEventListener("click", function(){ setCouple(true); });
+  btnUnder.addEventListener("click", function(){ setOver(false); });
+  btnOver.addEventListener("click", function(){ setOver(true); });
+
+  function currentInputs(){
+    var living = document.querySelector('input[name="living"]:checked').value;
+    return {
+      couple: couple,
+      state: stateSel.value,
+      unearned: parseFloat(document.getElementById("unearned").value) || 0,
+      earned: parseFloat(document.getElementById("earned").value) || 0,
+      living: living,
+      overResources: overResources
+    };
+  }
+
+  function row(label, why, amt, cls){
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label +
+      (why ? '<span class="why">' + why + '</span>' : '') +
+      '</td><td class="amt">' + amt + '</td></tr>';
+  }
+
+  function update(){
+    var r = computeSSI(currentInputs());
+    var amountEl = document.getElementById("r-amount");
+    var subEl = document.getElementById("r-sub");
+    var msgEl = document.getElementById("r-msg");
+    var bdCard = document.getElementById("breakdown-card");
+    var beBox = document.getElementById("breakeven-box");
+    var noteBox = document.getElementById("state-note");
+
+    if (r.overResources){
+      amountEl.hidden = true; subEl.hidden = true; msgEl.hidden = false;
+      msgEl.textContent = "Resources over the limit usually mean no SSI payment. Social Security counts bank accounts, cash, and most savings toward the limit — spending down or an ABLE account can change the picture. This is worth a careful look before assuming you don't qualify.";
+      bdCard.hidden = true; beBox.hidden = true;
+    } else {
+      amountEl.hidden = false; subEl.hidden = false; msgEl.hidden = true;
+      bdCard.hidden = false; beBox.hidden = false;
+      amountEl.textContent = fmt(r.payment);
+      subEl.textContent = "per month • " + fmt(r.annual) + " per year" +
+        (r.payment === 0 ? " — income is too high for a payment this month" : "");
+    }
+
+    /* Breakdown */
+    var html = "";
+    html += row("2027 federal rate", couple ? "Eligible couple" : "One person", fmt(r.fbr));
+    if (r.reduced){
+      html += row("One-third reduction", "Living in someone else's home without paying a share", fmt(r.adjustedFBR));
+    }
+    if (r.supplementIncluded && r.supplement > 0){
+      html += row("State supplement — " + r.stateName,
+        r.isCA ? "California amount (2026 table)" : "2026 rate for a person living independently",
+        "+ " + fmt(r.supplement));
+    }
+    html += row("Other income", fmt(r.unearned) + " − $20 exclusion", fmt(r.countableUnearned));
+    html += row("Wages", fmt(r.earned) + " − " + fmt(r.leftover20 + 65) + ", then half counts", fmt(r.countableEarned));
+    html += row("Total countable income", "", fmt(r.countableTotal));
+    html += row("Federal payment", "", fmt(r.federalPayment));
+    if (r.supplementIncluded && r.supplement > 0){
+      html += row("State supplement portion", "", fmt(r.supplementPortion));
+    }
+    html += row("Estimated monthly SSI", "", fmt(r.payment === null ? 0 : r.payment), "total");
+    document.getElementById("breakdown").innerHTML = html;
+
+    /* Break-even */
+    var beText = document.getElementById("breakeven-text");
+    if (!r.overResources){
+      if (r.breakEven <= 0){
+        beText.textContent = "With this much other income, SSI is already $0 even with no wages.";
+      } else {
+        beText.textContent = "Wages of about " + fmt(Math.round(r.breakEven)) +
+          " a month would bring the payment to $0. Below that, work still leaves you ahead — only half of wages count after the exclusions.";
+      }
+    }
+
+    /* State note */
+    var note = "";
+    if (r.isCA){
+      note = "<p><strong>California:</strong> Social Security pays the state supplement in the same check. California amounts are from Social Security's 2026 California table — California sets these separately and had not published 2027 amounts, so the state part may change.</p>";
+    } else if (r.supplementKind === "none"){
+      note = "<p><strong>" + r.stateName + ":</strong> this state does not add a supplement to federal SSI, so the estimate above is the full amount.</p>";
+    } else if (!r.supplementIncluded && couple){
+      note = "<p><strong>" + r.stateName + ":</strong> the estimate above is the federal amount only. Couple supplement amounts vary by state — check with your state for the couple rate.</p>";
+    } else if (!r.supplementIncluded){
+      note = "<p><strong>" + r.stateName + ":</strong> for this living arrangement the estimate above is federal only. State supplement amounts for living in someone else's home vary — check with your state.</p>";
+    } else if (r.supplementKind === "ssa"){
+      note = r.supplement > 0
+        ? "<p><strong>" + r.stateName + ":</strong> Social Security runs your state's supplement and pays it in the same check. Amount shown is the 2026 rate for a person living independently.</p>"
+        : "<p><strong>" + r.stateName + ":</strong> Social Security runs your state's supplement, but the 2026 amount for a person living independently is $0 — some states pay only in care settings. Check with Social Security for your situation.</p>";
+    } else {
+      note = r.supplement > 0
+        ? "<p><strong>" + r.stateName + ":</strong> your state runs its own supplement — separate application with the state. The amount added above is an estimate using the state's 2026 independent-living rate; verify with your state.</p>"
+        : "<p><strong>" + r.stateName + ":</strong> your state runs its own supplement program, but Social Security's 2026 table shows no supplement for a person living independently — some states pay only in care settings. Check with your state.</p>";
+    }
+    noteBox.innerHTML = note;
+  }
+
+  ["unearned","earned"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", update);
+  });
+  stateSel.addEventListener("change", update);
+  document.querySelectorAll('input[name="living"]').forEach(function(el){
+    el.addEventListener("change", update);
+  });
+  document.getElementById("signup-btn").addEventListener("click", function(){
+    var em = document.getElementById("signup-email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){
+      document.getElementById("signup-email").focus();
+      return;
+    }
+    window.location.href = "https://tally.so/r/WJ5a8L?prefill_email=" + encodeURIComponent(em);
+  });
+  update();
+}
+
+if (typeof module !== "undefined" && module.exports){
+  module.exports = { computeSSI: computeSSI, STATES: STATES, CA_SSP: CA_SSP, fmt: fmt };
+}
+</script>
+</body>
+</html>
