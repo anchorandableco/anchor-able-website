@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="Plain-language guides for SSI, SSDI, IHSS, and ABLE accounts, from a parent who’s been through it — start with the free SSI calculators or a $9 guide." />
+  <meta name="description" content="Step-by-step guides for SSI, SSDI, IHSS, and ABLE accounts, from a parent who’s been through it — start with the free SSI calculators or a $9 guide." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://anchorandableco.com/" />
 <meta property="og:title" content="Anchor &amp; Able Guide Co. | Disability Benefits Help" />
-<meta property="og:description" content="Plain-language guides for SSI, SSDI, IHSS, and ABLE accounts, from a parent who’s been through it — start with the free SSI calculators or a $9 guide." />
+<meta property="og:description" content="Step-by-step guides for SSI, SSDI, IHSS, and ABLE accounts, from a parent who’s been through it — start with the free SSI calculators or a $9 guide." />
 <meta property="og:image" content="https://anchorandableco.com/share-cover.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Anchor &amp; Able Guide Co. | Disability Benefits Help" />
-<meta name="twitter:description" content="Plain-language guides for SSI, SSDI, IHSS, and ABLE accounts, from a parent who’s been through it — start with the free SSI calculators or a $9 guide." />
+<meta name="twitter:description" content="Step-by-step guides for SSI, SSDI, IHSS, and ABLE accounts, from a parent who’s been through it — start with the free SSI calculators or a $9 guide." />
 <meta name="twitter:image" content="https://anchorandableco.com/share-cover.jpg" />
   <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/favicon.png" />
@@ -231,6 +231,19 @@
     footer p { margin: 10px 0 0; color: rgba(255,255,255,.78); font-size: .9rem; }
     .social-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 18px; font-size: .9rem; font-weight: 700; }
     .social-links a { color: #fff; text-underline-offset: 4px; }
+    .follow-strip { background: #0F2340; color: #fff; padding: 30px 0; border-top: 4px solid var(--gold); }
+    .follow-strip .follow-line { margin: 0 0 16px; font-size: 1.18rem; font-weight: 800; line-height: 1.4; color: #fff; }
+    .follow-strip .follow-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .follow-strip a.follow-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 14px 24px; border-radius: 999px; font-size: 1.02rem; font-weight: 900; text-decoration: none; line-height: 1.2; text-align: center; }
+    .follow-strip a.follow-btn-fb { background: #ffffff; color: #0F2340; }
+    .follow-strip a.follow-btn-ig { background: var(--gold); color: #0F2340; }
+    .follow-strip a.follow-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+    footer .follow-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    footer a.follow-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 20px; border-radius: 999px; font-size: .98rem; font-weight: 900; text-decoration: none; line-height: 1.2; text-align: center; }
+    footer a.follow-btn-fb { background: #ffffff; color: #0F2340; }
+    footer a.follow-btn-ig { background: var(--gold); color: #0F2340; }
+    @media (max-width: 480px) { .follow-strip a.follow-btn, footer a.follow-btn { width: 100%; } }
+
     .disclaimer { max-width: 690px; margin-left: auto; }
 
     @media (max-width: 1040px) {
@@ -379,6 +392,15 @@
         </div>
       </div>
     </section>
+  <section class="follow-strip" aria-label="Follow Anchor and Able">
+    <div class="wrap">
+      <p class="follow-line">Follow Anchor &amp; Able for one SSI tip each week — parent to parent.</p>
+      <div class="follow-buttons">
+        <a class="follow-btn follow-btn-fb" href="https://www.facebook.com/1322731617590925" target="_blank" rel="noopener noreferrer">Follow on Facebook</a>
+        <a class="follow-btn follow-btn-ig" href="https://www.instagram.com/anchorandableco/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+      </div>
+    </div>
+  </section>
     <div class="wrap">
     <div class="dash" id="dash">
       <nav class="dash-nav" aria-label="Topics">
@@ -398,7 +420,7 @@
       <h1>Disability benefits, explained by a parent who's been through it.</h1>
       <p class="tribe-line">It takes a tribe. This is ours.</p>
       <p>If it's late at night and you're still up, searching for answers about your child's benefits — I've been exactly where you are. Everything here is written parent to parent, from real claims in my own family: the applications, the denials, the appeals, the assessments.</p>
-      <p class="proof-line">20+ years navigating these systems · 7 guides, one per topic · Plain language, no jargon</p>
+      <p class="proof-line">20+ years navigating these systems · 7 guides, one per topic · No jargon</p>
       <p><strong>Start here</strong> — pick who this is for, and you'll land on the right guide:</p>
       <div class="actions" style="margin: 0 0 14px;">
         <a class="button" href="#panel-childhood">For my child under 18 →</a>
@@ -415,14 +437,14 @@
         <div class="guide-card" id="guide-childhood-ssi" role="button" tabindex="0" data-guide="childhood-ssi" aria-haspopup="dialog">
             <span class="guide-type">Benefits guide</span>
             <h3>Childhood SSI Benefits</h3>
-            <p>A plain-language starting point for understanding eligibility, records, household information, and the application process.</p>
+            <p>A step-by-step starting point for understanding eligibility, records, household information, and the application process.</p>
             <span class="guide-offer"><strong>$9</strong></span>
             <a class="card-lite-link" href="/free-guides.html" target="_blank" rel="noopener noreferrer">Start free — lite version →</a>
             <span class="guide-open">Preview guide</span>
           </div>
       </div>
       <div class="calc-promo">
-        <p><strong>Free tool:</strong> the 2027 Deeming Calculator shows how a parent's income counts toward a child's SSI — the math behind most denials, in plain language, with a printable checklist.</p>
+        <p><strong>Free tool:</strong> the 2027 Deeming Calculator shows how a parent's income counts toward a child's SSI — the math behind most denials, step by step, with a printable checklist.</p>
         <a class="button" href="/ssi-parental-deeming-calculator">Try the free child SSI calculator</a>
       </div>
     </section>
@@ -434,14 +456,14 @@
         <div class="guide-card" id="guide-adult-ssdi-ssi" role="button" tabindex="0" data-guide="adult-ssdi-ssi" aria-haspopup="dialog">
             <span class="guide-type">Benefits guide</span>
             <h3>Adult SSDI &amp; SSI</h3>
-            <p>A plain-language playbook for applying for disability benefits as an adult — start the clock with the bare-bones application, then build the file that decides your case.</p>
+            <p>A step-by-step playbook for applying for disability benefits as an adult — start the clock with the bare-bones application, then build the file that decides your case.</p>
             <span class="guide-offer"><strong>$9</strong></span>
             <a class="card-lite-link" href="/free-guides.html" target="_blank" rel="noopener noreferrer">Start free — lite version →</a>
             <span class="guide-open">Preview guide</span>
           </div>
       </div>
       <div class="calc-promo">
-        <p><strong>Free tool:</strong> the 2027 Adult SSI Calculator estimates an adult's monthly SSI in any state — income, living arrangement, and your state supplement, in plain language, with a printable checklist.</p>
+        <p><strong>Free tool:</strong> the 2027 Adult SSI Calculator estimates an adult's monthly SSI in any state — income, living arrangement, and your state supplement, step by step, with a printable checklist.</p>
         <a class="button" href="/adult-ssi-calculator">Try the free adult SSI calculator</a>
       </div>
     </section>
@@ -552,7 +574,7 @@
       <h2>Meet Beth</h2>
       <section class="about" id="about">
       <div class="wrap about-grid">
-        <blockquote class="quote">“Families deserve a clear path through systems that were never written in plain language.”</blockquote>
+        <blockquote class="quote">“Families deserve a clear path through systems that were never written for parents.”</blockquote>
         <div class="about-copy">
           <p class="eyebrow">Why Anchor &amp; Able Guide Co.</p>
           <h2>One parent’s experience, shared with another.</h2>
@@ -627,8 +649,10 @@
         <p>Simplifying the disability process.</p>
         <div class="social-links" aria-label="Contact and social media">
           <a href="mailto:anchorandableco@gmail.com">anchorandableco@gmail.com</a>
-          <a href="https://www.facebook.com/1322731617590925" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a href="https://www.instagram.com/anchorandableco/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+        <div class="follow-buttons" aria-label="Follow Anchor and Able">
+          <a class="follow-btn follow-btn-fb" href="https://www.facebook.com/1322731617590925" target="_blank" rel="noopener noreferrer">Follow on Facebook</a>
+          <a class="follow-btn follow-btn-ig" href="https://www.instagram.com/anchorandableco/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
         </div>
         <p>© 2026 Anchor &amp; Able Guide Co.</p>
       </div>
@@ -741,7 +765,7 @@
         },
         'able': {
           title: 'ABLE Accounts & the $2,000 Resource Limit',
-          intro: 'A plain-language guide to using an ABLE account alongside means-tested benefits.',
+          intro: 'A step-by-step guide to using an ABLE account alongside means-tested benefits.',
           price: '$9',
           url: 'https://anchorable.gumroad.com/l/ssjdx',
           preview: [
