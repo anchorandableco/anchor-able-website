@@ -307,7 +307,7 @@
         <li>The first <strong>$20</strong> of other income (like SSDI or a pension) doesn't count.</li>
         <li>From wages, Social Security ignores <strong>$65 plus half</strong> of what's left — so work always leaves you ahead.</li>
         <li>Living in someone else's home without paying your share cuts the federal rate by <strong>one-third</strong>.</li>
-        <li>Most states add a <strong>state supplement</strong> on top. California's is the largest — $239.94 a month for one person living independently (2026 amount).</li>
+        <li>Most states add a <strong>state supplement</strong> on top. California's is the largest — $239.94 a month for one person living independently (unchanged for 2027).</li>
         <li>Countable resources must stay under <strong>$2,000</strong> ($3,000 for a couple) or SSI usually stops.</li>
       </ul>
       <p>SSI is usually based on income from two months earlier, so a change in pay shows up in the check two months later. This calculator estimates one month at a time.</p>
@@ -329,7 +329,7 @@
 <footer class="site">
   <div class="wrap">
     <p><strong>Estimates only — not legal advice.</strong> Social Security decides your actual payment; verify with SSA.</p>
-    <p>Federal figures are the 2027 rates. State supplement amounts are Social Security's 2026 published rates — states set these separately and they can change.</p>
+    <p>Federal figures are the 2027 rates. California's supplement is unchanged for 2027; other states' supplement amounts are Social Security's 2026 published rates — states set these separately and they can change.</p>
     <p>Anchor &amp; Able Guide Co. • Parent-to-Parent</p>
   </div>
 </footer>
@@ -574,7 +574,7 @@ if (typeof document !== "undefined"){
     }
     if (r.supplementIncluded && r.supplement > 0){
       html += row("State supplement — " + r.stateName,
-        r.isCA ? "California amount (2026 table)" : "2026 rate for a person living independently",
+        r.isCA ? "California amount (unchanged for 2027)" : "2026 rate for a person living independently",
         "+ " + fmt(r.supplement));
     }
     html += row("Other income", fmt(r.unearned) + " − $20 exclusion", fmt(r.countableUnearned));
@@ -601,7 +601,7 @@ if (typeof document !== "undefined"){
     /* State note */
     var note = "";
     if (r.isCA){
-      note = "<p><strong>California:</strong> Social Security pays the state supplement in the same check. California amounts are from Social Security's 2026 California table — California sets these separately and had not published 2027 amounts, so the state part may change.</p>";
+      note = "<p><strong>California:</strong> Social Security pays the state supplement in the same check. California's supplement is unchanged for 2027 — California sets this amount separately.</p>";
     } else if (r.supplementKind === "none"){
       note = "<p><strong>" + r.stateName + ":</strong> this state does not add a supplement to federal SSI, so the estimate above is the full amount.</p>";
     } else if (!r.supplementIncluded && couple){
