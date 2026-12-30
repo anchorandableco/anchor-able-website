@@ -351,11 +351,27 @@
     }
   
     .panel, .guide-card, .dash { scroll-margin-top: 92px; }
+
+    /* Temporary free-guide banner — remove Jan 1, 2027 */
+    .free-guide-banner {
+      display: block;
+      background: #d9ad45;
+      color: #0F2340;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.02rem;
+      line-height: 1.35;
+      padding: 13px 18px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .free-guide-banner:hover, .free-guide-banner:focus-visible { background: #e6c05c; color: #0F2340; }
   </style>
 <script>document.documentElement.classList.add('js-tabs');</script>
 </head>
 <body>
-  
+  <!-- Temporary free-guide banner through Dec 31, 2026 — remove Jan 1, 2027 -->
+  <a class="free-guide-banner" href="https://anchorable.gumroad.com/l/syuscq/FREE2027">Free full deluxe Childhood SSI guide through Dec 31 — code FREE2027</a>
   <header>
     <div class="wrap nav">
       <a class="brand" href="#main" aria-label="Anchor and Able Guide Company, home">
