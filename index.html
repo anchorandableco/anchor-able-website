@@ -660,7 +660,10 @@
             <p class="price" id="guideDialogPrice"></p>
             <span class="price-note">Digital PDF guide</span>
           </div>
-          <a class="buy-button" id="guideBuyButton" href="#" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a class="buy-button" id="guideBuyButton" href="#" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a>
+            <a class="buy-button" id="guideAmazonButton" href="#" target="_blank" rel="noopener noreferrer" hidden>Buy on Amazon Kindle — $9.99</a>
+          </div>
         </div>
         <p id="guideDialogLiteRow" hidden style="margin-top:14px;"><a class="full-guide-link" id="guideDialogLite" href="#" target="_blank" rel="noopener noreferrer">Or start with the free lite version →</a></p>
       </div>
@@ -815,6 +818,7 @@
           intro: 'Written from my own approved claim — how adult disability cases are actually decided, and the habits that build the file that wins.',
           price: '$14.99',
           url: 'https://anchorable.gumroad.com/l/adult-ssdi-ssi',
+          amazonUrl: 'https://www.amazon.com/dp/B0HYNM4KT3',
           lite: '/free-guides.html',
           preview: [
             'Start the clock: the bare-bones information the online application really needs — and why the documents can follow.',
@@ -848,6 +852,14 @@
             buyBtn.href = guide.url;
             buyBtn.style.opacity = '';
             buyBtn.style.pointerEvents = '';
+          }
+          var amazonBtn = document.getElementById('guideAmazonButton');
+          if (guide.amazonUrl) {
+            amazonBtn.hidden = false;
+            amazonBtn.href = guide.amazonUrl;
+          } else {
+            amazonBtn.hidden = true;
+            amazonBtn.removeAttribute('href');
           }
           var liteRow = document.getElementById('guideDialogLiteRow');
           if (guide.lite) {
